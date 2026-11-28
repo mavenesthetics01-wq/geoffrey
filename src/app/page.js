@@ -223,6 +223,8 @@ const regenTreatments = [
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [consultOpen, setConsultOpen] = useState(false);
+  const [consultSubmitting, setConsultSubmitting] = useState(false);
+  const [consultStatus, setConsultStatus] = useState("");
   // const [formSent, setFormSent] = useState(false);
   const trackRef = useRef(null);
   const [openAccordion, setOpenAccordion] = useState(null);
@@ -438,15 +440,58 @@ export default function HomePage() {
         <h2 id="consultation-title" className="mt-3 font-zapf text-3xl sm:text-4xl">Book a <span className="text-[#D88ACD]">Consultation</span></h2>
         <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/65 sm:text-base">Share a few details and our team will reach out to schedule your consultation.</p>
       </div>
-      <form onSubmit={(event) => event.preventDefault()} className="mt-8 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+      <form
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (consultSubmitting) return;
+
+          const form = event.currentTarget;
+          const formData = new FormData(form);
+          const payload = {
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            phone: String(formData.get("phone") || "").trim(),
+            service: String(formData.get("service") || "").trim(),
+            message: String(formData.get("message") || "").trim(),
+          };
+
+          if (!payload.name || !payload.phone || !payload.service) {
+            setConsultStatus("Please fill all required fields.");
+            return;
+          }
+
+          setConsultSubmitting(true);
+          setConsultStatus("");
+          try {
+            const response = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+              throw new Error(result.error || "We couldn't send your request. Please try again.");
+            }
+
+            form.reset();
+            setConsultStatus("Thank you. Your consultation request has been sent.");
+          } catch (error) {
+            setConsultStatus(error.message || "We couldn't send your request. Please try again.");
+          } finally {
+            setConsultSubmitting(false);
+          }
+        }}
+        className="mt-8 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2"
+      >
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Full name <span className="text-[#D88ACD]">*</span>
-          <input required name="name" autoComplete="name" placeholder="Your name" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <input required name="name" autoComplete="name" maxLength={100} placeholder="Your name" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Email
-          <input type="email" name="email" autoComplete="email" placeholder="you@example.com" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <input type="email" name="email" autoComplete="email" maxLength={254} placeholder="you@example.com" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Phone <span className="text-[#D88ACD]">*</span>
-          <input required type="tel" name="phone" autoComplete="tel" placeholder="Your phone number" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <input required type="tel" name="phone" autoComplete="tel" maxLength={20} placeholder="Your phone number" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Service of interest <span className="text-[#D88ACD]">*</span>
           <select required name="service" defaultValue="" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-[#40163B] px-4 text-base normal-case tracking-normal text-white outline-none focus:border-[#D88ACD]">
@@ -455,10 +500,11 @@ export default function HomePage() {
           </select>
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75 sm:col-span-2">Your concern
-          <textarea name="concern" rows="3" placeholder="Tell us a little about what you would like to address..." className="mt-2 w-full resize-y rounded-lg border border-white/20 bg-white/[0.08] px-4 py-3 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <textarea name="message" rows="3" maxLength={2000} placeholder="Tell us a little about what you would like to address..." className="mt-2 w-full resize-y rounded-lg border border-white/20 bg-white/[0.08] px-4 py-3 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <div className="sm:col-span-2 sm:text-center">
-          <button type="submit" className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#B74DAA] to-[#E9C1E4] px-8 font-sans text-sm font-bold text-[#280C24] transition hover:brightness-110 sm:w-auto">Book Consultation <span className="ml-3" aria-hidden="true">→</span></button>
+          {consultStatus && <p role="status" aria-live="polite" className="mb-4 font-sans text-sm text-[#E9C1E4]">{consultStatus}</p>}
+          <button type="submit" disabled={consultSubmitting} className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#B74DAA] to-[#E9C1E4] px-8 font-sans text-sm font-bold text-[#280C24] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60 sm:w-auto">{consultSubmitting ? "Sending..." : "Book Consultation"} <span className="ml-3" aria-hidden="true">→</span></button>
         </div>
       </form>
     </section>

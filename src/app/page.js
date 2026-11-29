@@ -10,7 +10,7 @@ const photos = {
   signatureLogo: "/brands/dr_geoffrey_vaz.svg",
   hero: "/images/geoffrey2.png",
   hero_mobile: "/images/Geoffrey_mobile.png",
-  doctor: "/images/second.jpg",
+  doctor: "/images/dr-geoffrey-vaz-clinic.jpg",
   training: "/images/third.png",
   inject1: "/images/carosule.jpg",
   inject2: "/images/carosule1.jpg",
@@ -23,7 +23,7 @@ const photos = {
   laser_mobile: "/images/lasers_mobile.png",
   wellness: "/images/wellness.png",
   skin: "/images/eight.jpg",
-  dermat: "/images/dermat.png",
+  dermat: "/images/medical-dermatology.jpg",
   regen: "/images/regen.png",
   model: "/images/nine.jpg",
   trainingVideo: "/videos/training.mp4",
@@ -59,7 +59,6 @@ const consultationTreatments = [
 const mediaLogos = [
   { src: "/brands/vogue.png", alt: "Vogue" },
   { src: "/brands/peaklife.png", alt: "PeakLife" },
-  { src: "/brands/vogue.png", alt: "Vogue" },
   { src: "/brands/chronicle.png", alt: "Chronicle" },
   { src: "/brands/grazia.png", alt: "Grazia" },
   { src: "/brands/cosmopolitan.png", alt: "Cosmopolitan" },
@@ -70,24 +69,47 @@ const mediaLogos = [
   { src: "/brands/pod.png", alt: "The Pod" },
 ];
 
+const clinics = [
+  {
+    area: "Andheri West",
+    address: "Manu Apartment, A/103, JP Rd, Aram Nagar, Seven Bunglow, Andheri West, Mumbai, Maharashtra 400061",
+    href: "https://share.google/kTUgrG9eSynS3Qu3W",
+  },
+  {
+    area: "Andheri East (Marol)",
+    address: "Lisa Apartment, Off Marol Maroshi Rd, near Metro Station Marol Naka, Bori Colony, Gamdevi, Marol, Andheri East, Mumbai, Maharashtra 400059",
+    href: "https://share.google/edDkCjUsVXlXz2jrC",
+  },
+];
+
 const injectables = [
-  ["BOTOX & WRINKLE RELAXER", "Soften expression lines, smooth wrinkles, and achieve a naturally refreshed, youthful appearance with precision wrinkle-relaxing treatments.", photos.inject1],
-  ["BARBIETOX & CALF TOX", "Refine body contours with targeted muscle-relaxing treatments designed to create a more elongated, graceful silhouette and subtly slimmer calves.", photos.inject2],
+  ["Botox & Wrinkle Relaxers", "Soften expression lines, smooth wrinkles, and achieve a naturally refreshed, youthful appearance with precision wrinkle-relaxing treatments.", photos.inject1],
   ["Facial Balancing & Jawline", "Enhance facial harmony and define the jawline with precision treatments tailored to your natural proportions for a refined, balanced appearance.", photos.inject3],
-  ["Lip Architecture & Contou", "Sculpt and refine the lips with precise attention to proportion, structure, contour, and symmetry for a naturally elegant result.", photos.inject4],
+  ["Barbietox & Calf Tox", "Refine body contours with targeted muscle-relaxing treatments designed to create a more elongated, graceful silhouette and subtly slimmer calves.", photos.inject2],
+  ["Lip Architecture & Contour", "Sculpt and refine the lips with precise attention to proportion, structure, contour, and symmetry for a naturally elegant result.", photos.inject4],
   ["Nasal Tip and Nasal Flare", "Refine the nasal tip and soften nasal flare with precise, minimally invasive treatments designed to enhance nasal definition while preserving natural facial harmony.", photos.inject5]
+];
+
+const biostimulators = [
+  ["01", "PLLA", "Stimulates your skin's own collagen to rebuild volume gradually, for a soft, natural lift that keeps improving over weeks."],
+  ["02", "CaHA", "Improves skin density, texture and resilience from within for a firmer, healthier finish."],
+  ["03", "CaHA + HA", "Combines hyaluronic acid and calcium hydroxylapatite for an immediate lift and contour, with collagen stimulation that continues over time."],
+  ["04", "HA", "Replenish hydration and enhance skin quality from within, improving radiance, texture, elasticity, and overall skin health for a fresh, luminous finish."],
+  ["05", "PDO Threads", "PDO Thread Lift uses dissolvable threads to lift sagging skin, stimulate collagen, and restore firmer, youthful facial contours without surgery."],
+  ["06", "Biofiller", "PRF Biofiller may improve fine wrinkles, thin under-eye skin, mild dark circles, and skin laxity by stimulating collagen production and tissue repair, enhancing overall skin quality and texture."],
+  ["07", "PDRN", "Harness regenerative skin-repair technology to support collagen, hydration, texture, and elasticity, restoring a healthier, more youthful-looking complexion."],
 ];
 
 const faceCategories = [
   {
     number: "01",
-    title: "Upper face",
+    title: "Upper Face",
     description:
       "Soften forehead lines, frown lines and the brow area, and refresh the eyes, for a relaxed, rested expression.",
   },
   {
     number: "02",
-    title: "Mid face",
+    title: "Mid Face",
     description:
       "Restore cheek support and volume and smooth the under-eye transition, for a lifted, harmonious centre of the face.",
   },
@@ -120,15 +142,21 @@ const laserTreatments = [
   },
   {
     number: "03",
-    title: "EXCIMER LASER",
+    title: "Blue Laser",
     description:
-      "Targeted 308 nm phototherapy that precisely treats localized skin conditions such as vitiligo, atopic dermatitis and psoriasis while minimizing exposure to surrounding healthy skin.",
+      "Blue laser therapy uses 405–450 nm light to target acne-causing bacteria, reduce inflammation, and treat mild-to-moderate inflammatory acne, including papules and pustules.",
   },
   {
     number: "04",
-    title: "DIODE",
+    title: "Diode",
     description:
       "Advanced laser technology for effective, long-lasting hair reduction by precisely targeting hair follicles while protecting the surrounding skin.",
+  },
+  {
+    number: "05",
+    title: "Excimer Laser",
+    description:
+      "The 308 nm Excimer Laser delivers targeted UVB therapy to treat vitiligo, psoriasis, alopecia areata, and localised eczema by reducing inflammation and stimulating melanocyte activity for skin repigmentation.",
   },
 ];
 
@@ -209,6 +237,7 @@ const dermatTreatments = [
   { number: "02", title: "Pigmentation & Melasma", description: "Targeted protocols that even out skin tone and address stubborn pigmentation safely, for every skin type." },
   { number: "03", title: "Hair & Scalp", description: "Diagnosis-led care for hair fall, thinning and scalp conditions, built around the root cause rather than a quick fix." },
   { number: "04", title: "Eczema, Psoriasis & Vitiligo", description: "Evidence-based care for chronic skin conditions, including targeted Excimer phototherapy." },
+  { number: "05", title: "Dermatosurgeries", description: "Minor surgical procedures for selected skin, nail, and related dermatological concerns. Procedures are performed following clinical assessment and with appropriate surgical planning." },
 ];
 
 const regenTreatments = [
@@ -234,6 +263,35 @@ export default function HomePage() {
   const [openSkinAccordion, setOpenSkinAccordion] = useState(null);
   const [openDermatAccordion, setOpenDermatAccordion] = useState(null);
   const [openRegenAccordion, setOpenRegenAccordion] = useState(null);
+  const [navHidden, setNavHidden] = useState(false);
+  const [navScrolled, setNavScrolled] = useState(false);
+
+  // Hide the header while scrolling down, bring it back on any scroll up.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      setNavScrolled(y > 24);
+      if (y < 120) setNavHidden(false);
+      else if (delta > 6) setNavHidden(true);
+      else if (delta < -6) setNavHidden(false);
+      if (Math.abs(delta) > 6) lastY = y;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!consultOpen) return;
@@ -282,7 +340,7 @@ export default function HomePage() {
     return (
       <div
         ref={sectionRef}
-        className="group relative mx-auto aspect-[2/1] w-full max-w-[1360px] overflow-hidden bg-black"
+        className="group relative mx-auto aspect-[2/1] w-full max-w-[1360px] overflow-hidden rounded-lg bg-black"
       >
         <video
           ref={videoRef}
@@ -302,52 +360,82 @@ export default function HomePage() {
   }
 
   const navItems = [
-    ["About", "#about"], ["Injectables", "#injectables"], 
-    ["Skin", "#skin"], ["Lasers", "#lasers"], ["Dermat", "#dermat"],
-    ["Wellness", "#wellness"], ["Regen", "#regen"],
+    ["About", "#about"],
+    ["Injectables and Skin", "#injectables"],
+    ["Face", "#face"],
+    ["Lasers", "#lasers"],
+    ["Wellness", "#wellness"],
+    ["Skin", "#skin"],
+    ["Medical Dermatology", "#dermat"],
+    ["Regenerative Treatments", "#regen"],
   ];
 
   return (
     <main id="top" className="relative w-full min-h-screen overflow-x-hidden bg-[#03091b] text-[#f6f2f5]">
       {/* Header */}
-      <header className="fixed left-0 top-0 z-50 flex h-[76px] w-full items-center justify-between border-b border-white/15 bg-[#280C24] px-6 md:h-[88px] md:px-[7.5%]">
-        <a
-          href="#top"
-          aria-label="Dr. Geoffrey Vaz home"
-          className="flex shrink-0 items-center"
+      <header
+        className={`fixed inset-x-3 top-3 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:inset-x-[4%] md:top-4 ${
+          navHidden && !menuOpen ? "-translate-y-[calc(100%+24px)]" : "translate-y-0"
+        }`}
+      >
+        <div
+          className={`relative flex h-[68px] items-center justify-between rounded-lg border px-5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-500 md:h-[80px] md:px-8 ${
+            navScrolled || menuOpen
+              ? "border-white/15 bg-[#280C24]/65 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)]"
+              : "border-white/10 bg-[#280C24]/35"
+          }`}
         >
-          <img
-            src={photos.signatureLogo}
-            alt="Dr. Geoffrey Vaz"
-            className="h-auto w-auto max-w-[210px] object-contain brightness-0 invert md:h-22"
-          />
-        </a>
+          <a href="#top" aria-label="Dr. Geoffrey Vaz home" className="flex shrink-0 items-center">
+            <img
+              src={photos.signatureLogo}
+              alt="Dr. Geoffrey Vaz"
+              className="h-auto w-auto max-w-[140px] object-contain brightness-0 invert sm:max-w-[170px] md:h-[64px] md:max-w-none"
+            />
+          </a>
 
-        <button
-          className="text-white md:hidden"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X size={27} /> : <Menu size={27} />}
-        </button>
+          <nav
+            id="site-nav"
+            className={`${
+              menuOpen ? "flex" : "hidden"
+            } absolute left-0 right-0 top-[calc(100%+8px)] flex-col gap-1 rounded-lg border border-white/15 bg-[#280C24]/92 p-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 min-[1400px]:static min-[1400px]:ml-auto min-[1400px]:[backdrop-filter:none] min-[1400px]:[-webkit-backdrop-filter:none] min-[1400px]:flex min-[1400px]:flex-row min-[1400px]:items-center min-[1400px]:gap-0 min-[1400px]:border-0 min-[1400px]:bg-transparent min-[1400px]:p-0 min-[1400px]:shadow-none`}
+          >
+            {navItems.map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                className="whitespace-nowrap rounded-md px-4 py-3 font-sans text-xs uppercase tracking-widest text-white/85 transition hover:bg-white/10 hover:text-[#eaa274] min-[1400px]:rounded-md min-[1400px]:px-2.5 min-[1400px]:py-2 min-[1400px]:text-[11px] min-[1400px]:tracking-wider 2xl:px-3"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
 
-        <nav
-          className={`${
-            menuOpen ? "flex" : "hidden"
-          } absolute left-0 right-0 top-full flex-col gap-5 border-b border-white/10 bg-[#280C24] px-6 py-6 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}
-        >
-          {navItems.map(([label, href]) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className="font-sans text-xs uppercase tracking-widest transition hover:text-[#eaa274]"
+          <div className="flex shrink-0 items-center gap-2 min-[1400px]:ml-3">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                setConsultOpen(true);
+              }}
+              className="glass-accent inline-flex h-10 items-center whitespace-nowrap rounded-md px-4 font-sans text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#B74DAA]/45 sm:px-5 sm:text-xs sm:tracking-widest"
             >
-              {label}
-            </a>
-          ))}
-        </nav>
+              <span className="sm:hidden">Book Now</span>
+              <span className="hidden sm:inline">Book Consultation</span>
+            </button>
+
+            <button
+              type="button"
+              className="grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10 min-[1400px]:hidden"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              aria-controls="site-nav"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
       </header>
 
 
@@ -393,14 +481,15 @@ export default function HomePage() {
       </h2>
 
       {/* Experience */}
-      <p className="mt-4 font-sans text-[16px] font-bold uppercase tracking-wider text-white sm:text-lg md:mt-6 md:text-base">
-        15+ YEARS <span className="text-[9px] font-medium sm:text-sm">OF EXPERIENCE</span>
-      </p>
+      <div className="mt-4 space-y-1 font-sans text-[16px] font-bold uppercase tracking-wider text-white sm:text-lg md:mt-6 md:text-base">
+        <p>
+          20 Years <span className="text-[9px] font-medium sm:text-sm">of Experience</span>
+        </p>
+        <p>
+          <span className="text-[9px] font-medium sm:text-sm">Trainer to</span> 500+ Doctors
+        </p>
+      </div>
 
-      {/* Consultation */}
-      <button type="button" onClick={() => setConsultOpen(true)} className="mt-3 inline-flex h-[40px] w-[135px] items-center justify-center bg-white px-3 py-3 font-sans text-[12px] font-bold uppercase tracking-wide text-[#101326] shadow-lg transition-all duration-300 sm:h-[57px] sm:w-[280px] sm:px-9 sm:py-5 sm:text-sm">
-        Book Consultation
-      </button>
     </div>
   </div>
 
@@ -425,20 +514,20 @@ export default function HomePage() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="consultation-title"
-      className="relative max-h-[90svh] w-full max-w-[760px] overflow-y-auto rounded-2xl border border-[#B74DAA]/40 bg-[#280C24] px-5 py-8 text-white shadow-2xl shadow-black/40 sm:px-10 sm:py-10"
+      className="relative max-h-[90svh] w-full max-w-[760px] overflow-y-auto rounded-lg border border-white/15 bg-[#280C24]/75 backdrop-blur-2xl px-5 py-8 text-white shadow-2xl shadow-black/40 sm:px-10 sm:py-10"
     >
       <button
         type="button"
         onClick={() => setConsultOpen(false)}
         aria-label="Close consultation form"
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-[#B74DAA]/40"
+        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full glass text-2xl text-white transition hover:bg-white/20"
       >
         ×
       </button>
       <div className="text-center">
         <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#D88ACD]">Let’s connect</p>
         <h2 id="consultation-title" className="mt-3 font-zapf text-3xl sm:text-4xl">Book a <span className="text-[#D88ACD]">Consultation</span></h2>
-        <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-white/65 sm:text-base">Share a few details and our team will reach out to schedule your consultation.</p>
+        <p className="type-lead mx-auto mt-4 max-w-xl">Share a few details and our team will reach out to schedule your consultation.</p>
       </div>
       <form
         onSubmit={async (event) => {
@@ -504,14 +593,22 @@ export default function HomePage() {
         </label>
         <div className="sm:col-span-2 sm:text-center">
           {consultStatus && <p role="status" aria-live="polite" className="mb-4 font-sans text-sm text-[#E9C1E4]">{consultStatus}</p>}
-          <button type="submit" disabled={consultSubmitting} className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#B74DAA] to-[#E9C1E4] px-8 font-sans text-sm font-bold text-[#280C24] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60 sm:w-auto">{consultSubmitting ? "Sending..." : "Book Consultation"} <span className="ml-3" aria-hidden="true">→</span></button>
+          <button type="submit" disabled={consultSubmitting} className="inline-flex h-12 w-full items-center justify-center rounded-md glass-accent px-8 font-sans text-sm font-bold text-white transition hover:bg-[#B74DAA]/45 disabled:cursor-wait disabled:opacity-60 sm:w-auto">{consultSubmitting ? "Sending..." : "Book Consultation"} <span className="ml-3" aria-hidden="true">→</span></button>
         </div>
       </form>
     </section>
   </div>
 )}
 
-<section className="w-full overflow-hidden bg-[#03091b] py-4">
+<section aria-labelledby="media-title" className="w-full overflow-hidden bg-[#03091b] pb-4 pt-12 md:pt-20">
+  <div className="mx-auto mb-8 max-w-4xl px-6 text-center md:mb-12">
+    <h2 id="media-title" className="type-statement">
+      Quoted by India&rsquo;s leading publications on skin trends, treatment myths and what actually works.
+    </h2>
+    <p className="type-lead mx-auto mt-4 max-w-2xl">
+      The media turns to him for a straight answer that separates trend from science.
+    </p>
+  </div>
   <div className="flex w-max items-center animate-media-scroll">
     {[...mediaLogos, ...mediaLogos].map((logo, index) => (
       <div
@@ -542,14 +639,18 @@ export default function HomePage() {
       h-[350px]
       w-full
       overflow-hidden
+      rounded-lg
+      lg:rounded-none
+      lg:rounded-r-lg
 
-      lg:h-[708px]
+      lg:h-auto
+      lg:min-h-[708px]
       lg:w-[637px]
     "
   >
     <img
       src={photos.doctor}
-      alt="Dr. Geoffrey Vaz at his clinic"
+      alt="Dr. Geoffrey Vaz at Maven Esthetics, Specialised Skin & Hair Clinic"
       loading="lazy"
       className="
         block
@@ -572,7 +673,7 @@ export default function HomePage() {
       px-0
       py-0
 
-      lg:h-[708px]
+      lg:min-h-[708px]
       lg:px-[7%]
       lg:py-[3%]
     "
@@ -581,97 +682,41 @@ export default function HomePage() {
     <div>
       {/* Heading */}
       <h2
-        className="
-          font-zapf
-          text-[clamp(32px,3vw,48px)]
-          font-medium
-          uppercase
-          leading-[1.15]
-          tracking-[0.02em]
-          text-[#eaa274]
-        "
+        className="type-h2"
       >
-        The Surgeon &amp; Artist
+        Precision &amp; Subtlety
       </h2>
 
       {/* Quote */}
       <blockquote
-        className="
-          mt-5
-          border-l-2
-          border-[#eaa274]
-          bg-[#11172b]
-          px-7
-          py-4
-          font-sans
-          text-[14px] leading-[1.45] text-[#e0dce5] md:py-4 md:text-[16px] md:mt-8
-        "
+        className="type-lead mt-5 border-l-2 border-[#eaa274] rounded-r-md bg-white/[0.06] px-7 py-4 md:py-4 md:mt-8"
       >
 
         “Precision is my discipline, and subtlety is my signature.
         I want you to look like yourself, at your best.”
       </blockquote>
 
-      {/* Paragraph 1 */}
-      <p
-        className="
-          mt-5
-          font-zapf
-          text-[16px] leading-[1.45] text-[#e0dce5] md:text-[18px] md:mt-8
-        "
-      >
-        Facial Aesthetic Specialist and national and international
-        trainer educating doctors in advanced dermatology and
-        aesthetic techniques.
-      </p>
-
-      {/* Paragraph 2 */}
-      <p
-        className="
-          mt-4
-          font-zapf
-          text-[16px] leading-[1.45] text-[#e0dce5] md:text-[18px] 
-        "
-      >
-        Mentored by global leaders Dr. Arthur Swift, Dr. Woffles Wu,
-        and Dr. Mauricio de Maio, Dr. Vaz emphasizes subtle, natural
-        results. His expertise spans medical dermatology, advanced
-        skin treatments, facial aesthetics, and hair restoration
-        using a holistic approach that links skin and hair health
-        to hormonal, metabolic, and lifestyle factors. He serves
-        underserved communities through R.K. Mission, Jeevan Jyoti,
-        and Prerna Healthcare.
-      </p>
-
-      {/* Paragraph 3 */}
-      <p
-        className="
-          mt-4
-          font-zapf
-          text-[16px] leading-[1.45] text-[#e0dce5] md:text-[18px]
-        "
-      >
-        A former footballer and athlete, he applies discipline and
-        precision to complex conditions like acne, eczema, and
-        psoriasis. He is also a trusted skin and hair expert for
-        Femina Miss India, Miss Diva, and Mr. India contestants,
-        supporting winners at international pageants including
-        Miss World, Miss Supranational, Miss Cosmoworld, and
-        Mr. World.
-      </p>
-
-      {/* Paragraph 4 */}
-      <p
-        className="
-          mt-4
-          font-zapf
-          text-[16px] leading-[1.45] text-[#e0dce5] md:text-[18px]
-        "
-      >
-        His insight into human behavior enriches his approach,
-        viewing dermatology as understanding the individual beyond
-        treatment.
-      </p>
+      {/* Bio */}
+      <div className="type-body mt-5 space-y-4 md:mt-8">
+        <p>
+          Patients come to Dr Geoffrey Vaz for honest advice. He would rather do one right treatment than five popular ones, and he looks past the symptom to its cause: hormonal, metabolic or lifestyle. That is why his results look natural, not done.
+        </p>
+        <p>
+          His work spans medical dermatology, including complex conditions like eczema and psoriasis, as well as facial aesthetics, advanced skin treatments and hair restoration. He trained under Dr George Oomen and Dr S. S. Trasi, and was mentored by injectable specialists Dr Arthur Swift, Dr Woffles Wu and Dr Mauricio de Maio.
+        </p>
+        <p>
+          He is a trusted skin and hair doctor for Femina Miss India, Miss Diva and Mr. India contestants, and has supported winners at Miss World, Miss Supranational, Miss Cosmoworld and Mr. World.
+        </p>
+        <p>
+          Before medicine, he was a footballer and athlete. The discipline stayed with him.
+        </p>
+        <p>
+          He serves underserved communities through R.K. Mission, Prerna Healthcare and the Ministry of Prisons, and takes part in clinical trials.
+        </p>
+        <p>
+          For Dr Vaz, dermatology starts with the person, not the condition.
+        </p>
+      </div>
     </div>
 
     {/* ================= SIGNATURE ================= */}
@@ -699,16 +744,9 @@ export default function HomePage() {
       </p>
 
       <p
-        className="
-          mt-1
-          font-sans
-          text-[13px]
-          uppercase
-          tracking-wide
-          text-[#c3bdca]
-        "
+        className="type-label mt-1"
       >
-        MD Dermatologist & Medical Aesthetics Expert
+        MD Dermatologist · Facial Aesthetics Expert · National and International Trainer for Aesthetic Injectables
       </p>
     </div>
   </div>
@@ -723,19 +761,32 @@ export default function HomePage() {
   className="w-full bg-[#03091b] px-6 pb-16 pt-10 md:px-[7.5%] md:pb-20 md:pt-30"
 >
   {/* Section Heading */}
-  <div className="mx-auto mb-9 max-w-5xl text-left">
-    <h2 className="font-zapf text-[31px] font-medium uppercase leading-tight tracking-wide text-[#eaa274] sm:text-4xl md:text-[46px]">
-      Training With Doctor
+  <div className="mx-auto mb-9 w-full max-w-[1360px] text-center">
+    <h2 className="type-h2">
+      The Doctor Doctors Learn From
     </h2>
 
-    <p className="mx-auto mt-5 max-w-5xl font-zapf text-base leading-relaxed text-[#d8d5df] sm:text-lg">
-      Dr. Vaz trains doctors to be correct, not just confident. Across 150+ workshops and 500+ doctors, his programmes teach the anatomical safety, 
-      complication management and clinical decision-making that most short courses skip.
+    <p className="type-lead mt-5">
+      Other doctors call Dr Vaz when a case is complex or needs a second opinion. A national and international trainer, he has taught more than 500 doctors across 150+ workshops, training them to be correct, not just confident.
+    </p>
+    <p className="type-lead mt-4">
+      To teach a technique, you have to master it, down to the why behind every step. That&rsquo;s the standard he brings to every patient.
     </p>
   </div>
 
   {/* Training Video */}
   <TrainingVideo />
+</section>
+
+<section className="w-full bg-[#03091b] px-6 pt-10 md:px-[7.5%] md:pt-20">
+  <div className="mx-auto w-full max-w-[1360px] text-center">
+    <h2 className="type-h2 lg:whitespace-nowrap lg:text-[clamp(28px,2.9vw,46px)]!">
+      Aesthetic medicine should start with medicine
+    </h2>
+    <p className="type-lead mt-5">
+      A diagnosis first, a treatment only when your skin needs it, and results planned to last for years.
+    </p>
+  </div>
 </section>
 
 <section
@@ -744,7 +795,7 @@ export default function HomePage() {
 >
 
   <div className="mb-8 flex items-center justify-between pl-6 pr-6 md:mb-14">
-    <h2 className="font-zapf text-[32px] font-medium uppercase leading-tight text-[#eaa274] md:text-[48px]">
+    <h2 className="type-h2">
       Injectables
     </h2>
 
@@ -753,7 +804,7 @@ export default function HomePage() {
       <button
         onClick={() => moveCarousel(-1)}
         aria-label="Previous treatments"
-        className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#101326] transition hover:bg-[#eaa274] md:h-14 md:w-14"
+        className="glass grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/20 hover:text-[#eaa274] md:h-14 md:w-14"
       >
         <ArrowLeft />
       </button>
@@ -761,7 +812,7 @@ export default function HomePage() {
       <button
         onClick={() => moveCarousel(1)}
         aria-label="Next treatments"
-        className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#101326] transition hover:bg-[#eaa274] md:h-14 md:w-14"
+        className="glass grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/20 hover:text-[#eaa274] md:h-14 md:w-14"
       >
         <ArrowRight />
       </button>
@@ -773,11 +824,11 @@ export default function HomePage() {
     ref={trackRef}
     className="flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pl-6 pr-0 pb-4 md:gap-7 md:pl-[7%] md:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
   >
-    {[injectables[1], injectables[0], ...injectables.slice(2)].map(
+    {injectables.map(
       ([title, description, image]) => (
         <article
           key={title}
-          className="group relative h-[350px] w-[90vw] shrink-0 snap-start overflow-hidden bg-[#11172b] sm:w-[65vw] md:h-[400px] md:w-[390px]"
+          className="group relative h-[350px] w-[90vw] shrink-0 snap-start overflow-hidden rounded-lg bg-[#11172b] sm:w-[65vw] md:h-[400px] md:w-[390px]"
         >
           <img
             src={image}
@@ -786,15 +837,12 @@ export default function HomePage() {
             className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
 
-          {/* <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-transparent via-[#292039]/75 to-[#292039]/95 backdrop-blur-[3px]" /> */}
-          <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-transparent via-[#292039]/90 to-[#292039] backdrop-blur-[3px]" />
-
-          <div className="absolute inset-x-0 bottom-0 z-10 p-5 md:p-5">
-            <h3 className="mb-3 font-sans text-[17px] font-semibold uppercase tracking-wide text-[#eaa274] md:text-[19px]">
+          <div className="glass absolute inset-x-3 bottom-3 z-10 flex flex-col rounded-md bg-[#292039]/45 p-4 md:h-[185px] md:p-5">
+            <h3 className="type-h3 mb-2 md:mb-3">
               {title}
             </h3>
 
-            <p className="font-zapf text-[15px] leading-[1.5] text-[#f0eaf2] md:text-base">
+            <p className="type-body">
               {description}
             </p>
           </div>
@@ -805,63 +853,49 @@ export default function HomePage() {
 </section>
 
 
-<section
-  className="relative isolate w-full overflow-hidden bg-[#050b20] bg-inherit bg-center bg-no-repeat md:min-h-[100svh]"
-  style={{
-    backgroundImage: `url(${photos.face})`,
-  }}
->
+<section className="relative isolate w-full overflow-hidden bg-[#050b20] md:min-h-[100svh]">
+  {/* Desktop background */}
+  <div
+    aria-hidden="true"
+    className="absolute inset-0 -z-10 hidden bg-center bg-no-repeat md:block"
+    style={{ backgroundImage: `url(${photos.face})` }}
+  />
+
+  {/* Mobile photo, cropped to her face */}
+  <div className="relative h-[360px] w-full overflow-hidden md:hidden">
+    <img
+      src={photos.face}
+      alt="Woman with smooth, radiant skin"
+      loading="lazy"
+      className="h-full w-full object-cover object-[3%_center]"
+    />
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#050b20] to-transparent" />
+  </div>
+
   {/* Content layered over the full-width background image */}
-  <div className="relative z-10 flex min-h-[100svh] w-full items-center">
+  <div className="relative z-10 flex w-full items-center md:min-h-[100svh]">
     <div className="ml-auto w-full px-6 py-10 sm:px-10 md:w-[66%] md:py-12 md:pl-0 md:pr-[7.5%]">
 
-      <h2 className="font-zapf text-[clamp(32px,3vw,48px)] uppercase leading-[1.2] text-[#eaa274]">
+      <h2 className="type-h2">
         Skin That Feels Like You Again
       </h2>
 
-      <p className="mt-5 max-w-[1000px] font-display text-base leading-relaxed text-[#e0dce5] md:text-lg">
-        Not just another filler. Sculptra is a biostimulatory aesthetic
-        injectable that helps stimulate your own natural collagen production
-        to smooth facial wrinkles and improve skin tightness, revealing a
-        refreshed-looking you.
+      <p className="type-lead mt-5 max-w-[1000px]">
+        Not just another filler. Biostimulatory aesthetic injectables help
+        stimulate your own natural collagen production to smooth facial
+        wrinkles and improve skin tightness, revealing a refreshed-looking you.
       </p>
 
 
       {/* Mobile Accordion */}
       <div className="my-7 block md:hidden">
-        {[
-          [
-            "01",
-            "Sculptra",
-            "Stimulates your skin's own collagen to rebuild volume gradually, for a soft, natural lift that keeps improving over weeks.",
-          ],
-          [
-            "02",
-            "Rich PL",
-            "Improves skin density, texture and resilience from within for a firmer, healthier finish.",
-          ],
-          [
-            "03",
-            "HArmonyCa",
-            "Combines hyaluronic acid and calcium hydroxylapatite for an immediate lift and contour, with collagen stimulation that continues over time.",
-          ],
-          [
-            "04",
-            "Skin Boosters",
-            "Replenish hydration and enhance skin quality from within, improving radiance, texture, elasticity, and overall skin health for a fresh, luminous finish.",
-          ],
-          [
-            "05",
-            "PDRN",
-            "Harness regenerative skin-repair technology to support collagen, hydration, texture, and elasticity, restoring a healthier, more youthful-looking complexion",
-          ],
-        ].map(([number, title, description]) => {
+        {biostimulators.map(([number, title, description]) => {
           const isOpen = openSkinAccordion === number;
 
           return (
             <article
               key={number}
-              className="border-b border-white/15 bg-white/[0.09]"
+              className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0"
             >
               <button
                 type="button"
@@ -875,7 +909,7 @@ export default function HomePage() {
                     {number}
                   </span>
 
-                  <h3 className="font-sans text-lg font-semibold text-white">
+                  <h3 className="type-h3">
                     {title}
                   </h3>
                 </div>
@@ -897,7 +931,7 @@ export default function HomePage() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-5 font-zapf text-base leading-relaxed text-[#e0dce5]">
+                  <p className="type-body px-5 pb-5">
                     {description}
                   </p>
                 </div>
@@ -909,42 +943,16 @@ export default function HomePage() {
 
       {/* Desktop / Tablet Grid */}
       <div className="my-7 hidden grid-cols-1 gap-4 sm:grid-cols-2 md:grid lg:grid-cols-3">
-        {[
-          [
-            "01",
-            "Sculptra",
-            "Stimulates your skin's own collagen to rebuild volume gradually, for a soft, natural lift that keeps improving over weeks.",
-          ],
-          [
-            "02",
-            "Rich PL",
-            "Improves skin density, texture and resilience from within for a firmer, healthier finish.",
-          ],
-          [
-            "03",
-            "HArmonyCa",
-            "Combines hyaluronic acid and calcium hydroxylapatite for an immediate lift and contour, with collagen stimulation that continues over time.",
-          ],
-          [
-            "04",
-            "Skin Boosters",
-            "Replenish hydration and enhance skin quality from within, improving radiance, texture, elasticity, and overall skin health for a fresh, luminous finish.",
-          ],
-          [
-            "05",
-            "PDRN",
-            "Harness regenerative skin-repair technology to support collagen, hydration, texture, and elasticity, restoring a healthier, more youthful-looking complexion",
-          ],
-        ].map(([number, title, description]) => (
+        {biostimulators.map(([number, title, description]) => (
           <article
             key={number}
-            className="flex min-h-[190px] flex-col bg-white/[0.09] p-5 md:min-h-[210px]"
+            className="glass flex min-h-[190px] flex-col rounded-lg p-5 md:min-h-[210px]"
           >
-            <h3 className="mb-2 font-sans text-lg font-semibold text-[#eaa274]">
+            <h3 className="type-h3 mb-2">
               {title}
             </h3>
 
-            <p className="font-zapf text-base leading-relaxed text-[#e0dce5]">
+            <p className="type-body">
               {description}
             </p>
           </article>
@@ -955,21 +963,21 @@ export default function HomePage() {
   </div>
 </section>
 
-<section id="face" className="w-full bg-[#03091b] px-6 py-10 text-[#e5e1e9] sm:px-10 md:px-[7.5%] md:py-24">
+<section id="face" className="scroll-mt-[96px] md:scroll-mt-[108px] w-full bg-[#03091b] px-6 py-10 text-[#e5e1e9] sm:px-10 md:px-[7.5%] md:py-24">
   <div className="mx-auto grid w-full max-w-[1600px] items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-[5vw]">
 
     {/* ================= MOBILE ================= */}
     <div className="w-full md:hidden">
-      <h2 className="mb-4 font-zapf text-[32px] uppercase leading-none text-[#eaa274]">
+      <h2 className="type-h2 mb-4">
         Face
       </h2>
 
-      <p className="max-w-[760px] font-zapf text-[17px] leading-[1.55] text-[#d0ccd5]">
+      <p className="type-lead max-w-[760px]">
         From the brow to the neckline, precise treatments that lift, define and refresh while keeping you looking like yourself.
       </p>
 
       {/* Face Image */}
-      <div className="relative mt-7 w-full overflow-hidden border border-white/20">
+      <div className="relative mt-7 w-full overflow-hidden rounded-lg border border-white/20">
         <img
           src={photos.face2}
           alt="Face aesthetic treatment"
@@ -986,7 +994,7 @@ export default function HomePage() {
           const isOpen = openFaceAccordion === number;
 
           return (
-            <article key={number} className="border-b border-white/15 bg-white/[0.09]">
+            <article key={number} className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0">
               <button
                 type="button"
                 onClick={() => setOpenFaceAccordion(isOpen ? null : number)}
@@ -997,7 +1005,7 @@ export default function HomePage() {
                     {number}
                   </span>
 
-                  <h3 className="font-sans text-[18px] font-semibold leading-tight tracking-wide text-[#e8e4eb]">
+                  <h3 className="type-h3">
                     {title}
                   </h3>
                 </div>
@@ -1009,7 +1017,7 @@ export default function HomePage() {
 
               <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-5 font-display text-[15px] leading-[1.45] text-[#858493]">
+                  <p className="type-body px-5 pb-5">
                     {description}
                   </p>
                 </div>
@@ -1022,22 +1030,22 @@ export default function HomePage() {
 
     {/* ================= DESKTOP / TABLET ================= */}
     <div className="hidden w-full md:block">
-      <h2 className="mb-8 font-zapf text-[24px] uppercase leading-none text-[#eaa274] md:text-[50px]">
+      <h2 className="type-h2 mb-8">
         Face
       </h2>
 
-      <p className="max-w-[760px] font-zapf text-[17px] leading-[1.55] text-[#d0ccd5] md:text-[19px]">
+      <p className="type-lead max-w-[760px]">
         From the brow to the neckline, precise treatments that lift, define and refresh while keeping you looking like yourself.
       </p>
 
       <div className="mt-9 space-y-7">
         {faceCategories.map(({ title, description }) => (
           <div key={title}>
-            <h3 className="font-sans text-[18px] font-semibold leading-tight tracking-wide text-[#e8e4eb] md:text-[21px]">
+            <h3 className="type-h3">
               {title}
             </h3>
 
-            <p className="mt-2 max-w-[760px] font-display text-[15px] leading-[1.45] text-[#858493] md:text-[17px]">
+            <p className="type-body mt-2 max-w-[760px]">
               {description}
             </p>
           </div>
@@ -1046,7 +1054,7 @@ export default function HomePage() {
     </div>
 
     {/* ================= DESKTOP IMAGE ================= */}
-    <div className="relative hidden w-full overflow-hidden border border-white/20 aspect-square lg:aspect-[1.02/1] md:block">
+    <div className="relative hidden w-full overflow-hidden rounded-lg border border-white/20 aspect-square lg:aspect-[1.02/1] md:block">
       <img
         src={photos.face2}
         alt="Face aesthetic treatment"
@@ -1121,11 +1129,11 @@ export default function HomePage() {
 
     {/* RIGHT CONTENT MOVED TO TOP */}
     <div>
-      <h2 className="font-zapf text-[32px] uppercase leading-none text-[#eaa274]">
+      <h2 className="type-h2">
         Lasers
       </h2>
 
-      <p className="mt-6 max-w-[700px] font-zapf text-[17px] leading-[1.45] text-[#e0dce5]">
+      <p className="type-lead mt-6 max-w-[700px]">
         Advanced laser technology that treats pigmentation, scars,
         hair and chronic skin conditions with precision and minimal
         downtime.
@@ -1140,7 +1148,7 @@ export default function HomePage() {
         return (
           <article
             key={number}
-            className="border-b border-white/15 bg-white/[0.09]"
+            className="glass mb-2 overflow-hidden rounded-md last:mb-0"
           >
             {/* Accordion Header */}
             <button
@@ -1155,7 +1163,7 @@ export default function HomePage() {
                   {number}
                 </span>
 
-                <h3 className="font-sans text-[18px] font-semibold uppercase leading-tight tracking-wide text-[#e8e4eb]">
+                <h3 className="type-h3">
                   {title}
                 </h3>
               </div>
@@ -1179,7 +1187,7 @@ export default function HomePage() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 font-zapf text-[15px] leading-[1.45] text-[#c9c5d0]">
+                <p className="type-body px-5 pb-5">
                   {description}
                 </p>
               </div>
@@ -1212,18 +1220,17 @@ export default function HomePage() {
       className="
         grid
         grid-cols-1
-        gap-x-10
-        gap-y-7
+        gap-4
         sm:grid-cols-2
       "
     >
       {laserTreatments.map(({ title, description }) => (
-        <div key={title}>
-          <h3 className="font-sans text-[20px] font-semibold uppercase text-[#eaa274]">
+        <div key={title} className="glass rounded-lg p-6">
+          <h3 className="type-h3">
             {title}
           </h3>
 
-          <p className="mt-3 font-zapf text-[16px] leading-[1.45] text-[#c9c5d0] md:text-[17px]">
+          <p className="type-body mt-3">
             {description}
           </p>
         </div>
@@ -1232,11 +1239,11 @@ export default function HomePage() {
 
     {/* RIGHT - LASERS */}
     <div className="pt-2 lg:pt-8">
-      <h2 className="font-zapf text-[32px] uppercase leading-none text-[#eaa274] md:text-[52px]">
+      <h2 className="type-h2">
         Lasers
       </h2>
 
-      <p className="mt-7 max-w-[700px] font-zapf text-[18px] leading-[1.45] text-[#e0dce5] md:text-[19px]">
+      <p className="type-lead mt-7 max-w-[700px]">
         Advanced laser technology that treats pigmentation, scars,
         hair and chronic skin conditions with precision and minimal
         downtime.
@@ -1281,19 +1288,13 @@ export default function HomePage() {
 
       {/* Wellness Heading */}
       <h2
-        className="
-          font-zapf
-          text-[32px]
-          uppercase
-          leading-tight
-          text-[#eaa274]
-        "
+        className="type-h2"
       >
         Wellness
       </h2>
 
       {/* Wellness Image - Between Heading and Accordion */}
-      <div className="relative mt-7 w-full overflow-hidden">
+      <div className="relative mt-7 w-full overflow-hidden rounded-lg">
         <img
           src={photos.wellness}
           alt="Wellness treatment"
@@ -1312,7 +1313,7 @@ export default function HomePage() {
             return (
               <article
                 key={number}
-                className="border-b border-white/15 bg-white/[0.09]"
+                className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0"
               >
                 {/* Accordion Header */}
                 <button
@@ -1338,14 +1339,7 @@ export default function HomePage() {
                     </span>
 
                     <h3
-                      className="
-                        font-zapf
-                        text-[18px]
-                        font-semibold
-                        leading-tight
-                        tracking-wide
-                        text-white
-                      "
+                      className="type-h3"
                     >
                       {title}
                     </h3>
@@ -1381,14 +1375,7 @@ export default function HomePage() {
                 >
                   <div className="overflow-hidden">
                     <p
-                      className="
-                        px-5
-                        pb-5
-                        font-zapf
-                        text-[15px]
-                        leading-[1.45]
-                        text-[#9d9aa7]
-                      "
+                      className="type-body px-5 pb-5"
                     >
                       {description}
                     </p>
@@ -1406,14 +1393,7 @@ export default function HomePage() {
 
       {/* Desktop content */}
       <h2
-        className="
-          font-zapf
-          text-[24px]
-          uppercase
-          leading-tight
-          text-[#eaa274]
-          md:text-[50px]
-        "
+        className="type-h2"
       >
         Wellness
       </h2>
@@ -1422,29 +1402,13 @@ export default function HomePage() {
         {wellnessPrograms.map(({ title, description }) => (
           <div key={title}>
             <h3
-              className="
-                font-zapf
-                text-[20px]
-                font-semibold
-                leading-tight
-                tracking-wide
-                text-white
-                md:text-[22px]
-              "
+              className="type-h3"
             >
               {title}
             </h3>
 
             <p
-              className="
-                mt-2
-                max-w-[700px]
-                font-zapf
-                text-[16px]
-                leading-[1.45]
-                text-[#9d9aa7]
-                md:text-[17px]
-              "
+              className="type-body mt-2 max-w-[700px]"
             >
               {description}
             </p>
@@ -1460,6 +1424,7 @@ export default function HomePage() {
         hidden
         w-full
         overflow-hidden
+        rounded-lg
         md:block
         md:h-[588px]
       "
@@ -1475,7 +1440,7 @@ export default function HomePage() {
 </section>
 
 
-<section id="skin" className="scroll-mt-[96px] relative isolate h-auto min-h-[850px] w-full overflow-hidden bg-[#03091b] px-6 py-16 sm:px-10 md:h-[870px] md:min-h-0 md:px-[7.5%] md:py-[105px] md:scroll-mt-[108px]">
+<section id="skin" className="scroll-mt-[96px] relative isolate h-auto min-h-[850px] w-full overflow-hidden bg-[#03091b] px-6 py-16 sm:px-10 md:min-h-[870px] md:px-[7.5%] md:py-[105px] md:scroll-mt-[108px]">
 
   {/* ================= BACKGROUND IMAGE ================= */}
   <div className="absolute inset-0 -z-20">
@@ -1489,12 +1454,12 @@ export default function HomePage() {
   <div className="relative z-10 mx-auto flex h-full w-full max-w-[1240px] flex-col">
 
     {/* ================= SKIN HEADING ================= */}
-    <div className="w-full text-justify">
-      <h2 className="font-zapf text-[32px] font-medium uppercase leading-none tracking-normal text-[#eaa274] sm:text-[46px] md:text-[52px]">
+    <div className="w-full text-center">
+      <h2 className="type-h2">
         Skin
       </h2>
 
-      <p className="mx-auto mt-7 max-w-[800px] font-zapf text-[16px] font-normal leading-[1.45] text-[#d5d1dc] sm:text-[17px] md:text-[20px]">
+      <p className="type-lead mx-auto mt-7 max-w-[800px]">
         Advanced, physician-led treatments that improve texture, clarity and firmness, so your
         <br className="hidden md:block" />
         skin looks healthy and feels like you.
@@ -1507,7 +1472,7 @@ export default function HomePage() {
         const isOpen = openAccordion === number;
 
         return (
-          <article key={number} className="border-b border-white/15 bg-white/[0.09]">
+          <article key={number} className="glass mb-2 overflow-hidden rounded-md last:mb-0">
 
             <button
               type="button"
@@ -1519,7 +1484,7 @@ export default function HomePage() {
                   {number}
                 </span>
 
-                <h3 className="font-sans text-[17px] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-[#eaa274]">
+                <h3 className="type-h3">
                   {title}
                 </h3>
               </div>
@@ -1531,7 +1496,7 @@ export default function HomePage() {
 
             <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 font-zapf text-[15px] font-normal leading-[1.45] text-[#c5c2cd]">
+                <p className="type-body px-5 pb-5">
                   {description}
                 </p>
               </div>
@@ -1543,15 +1508,15 @@ export default function HomePage() {
     </div>
 
     {/* ================= DESKTOP / TABLET GRID ================= */}
-    <div className="mx-auto mt-[50px] hidden w-full max-w-[1080px] grid-cols-1 gap-x-[70px] gap-y-[48px] sm:grid-cols-2 md:mt-[50px] md:grid">
+    <div className="mx-auto mt-[50px] hidden w-full max-w-[1240px] grid-cols-1 gap-5 sm:grid-cols-2 md:mt-[50px] md:grid lg:grid-cols-3">
 
       {skinTreatments.map(({ title, description }) => (
-        <div key={title}>
-          <h3 className="font-sans text-[19px] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-[#eaa274] md:text-[24px]">
+        <div key={title} className="glass rounded-lg p-6">
+          <h3 className="type-h3">
             {title}
           </h3>
 
-          <p className="mt-3 max-w-[530px] font-zapf text-[15px] font-normal leading-[1.45] text-[#c5c2cd] md:text-[17px]">
+          <p className="type-body mt-3 max-w-[530px]">
             {description}
           </p>
         </div>
@@ -1564,10 +1529,10 @@ export default function HomePage() {
 <section id="dermat" className="scroll-mt-[96px] w-full bg-[#03091b] px-6 py-14 text-[#e5e1e9] sm:px-10 md:min-h-[850px] md:px-[7.5%] md:py-24 md:scroll-mt-[108px]">
   <div className="mx-auto grid max-w-[1600px] items-center gap-12 md:grid-cols-[1.05fr_1fr] md:gap-[5vw]">
     <div className="w-full md:hidden">
-      <h2 className="font-zapf text-[32px] uppercase leading-tight text-[#eaa274]">Dermat</h2>
+      <h2 className="type-h2">Medical Dermatology</h2>
 
-      <div className="relative mt-7 w-full overflow-hidden">
-        <img src={photos.dermat} alt="Dermatology treatment" loading="lazy" className="h-[420px] w-full object-cover object-center" />
+      <div className="relative mt-7 w-full overflow-hidden rounded-lg">
+        <img src={photos.dermat} alt="Close-up of melasma pigmentation on the cheek" loading="lazy" className="h-[420px] w-full object-cover object-center" />
       </div>
 
       <div className="mt-8">
@@ -1575,18 +1540,18 @@ export default function HomePage() {
           const isOpen = openDermatAccordion === number;
 
           return (
-            <article key={number} className="border-b border-white/15 bg-white/[0.09]">
+            <article key={number} className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0">
               <button type="button" onClick={() => setOpenDermatAccordion(isOpen ? null : number)} className="flex w-full items-center justify-between px-5 py-5 text-left">
                 <div className="flex items-center gap-4">
                   <span className="font-sans text-sm font-semibold text-[#eaa274]">{number}</span>
-                  <h3 className="font-sans text-[17px] font-semibold leading-[1.1] tracking-[0.02em] text-[#eaa274]">{title}</h3>
+                  <h3 className="type-h3">{title}</h3>
                 </div>
                 <span className={`ml-3 shrink-0 text-2xl font-light text-[#eaa274] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
 
               <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-5 font-zapf text-[15px] font-normal leading-[1.45] text-[#c5c2cd]">{description}</p>
+                  <p className="type-body px-5 pb-5">{description}</p>
                 </div>
               </div>
             </article>
@@ -1596,50 +1561,50 @@ export default function HomePage() {
     </div>
 
     <div className="hidden w-full md:block">
-      <h2 className="font-zapf text-[24px] uppercase leading-tight text-[#eaa274] md:text-[50px]">Dermat</h2>
+      <h2 className="type-h2">Medical Dermatology</h2>
 
       <div className="mt-12 space-y-7">
         {dermatTreatments.map(({ title, description }) => (
           <div key={title}>
-            <h3 className="font-sans text-[20px] font-semibold leading-tight tracking-wide text-white md:text-[22px]">{title}</h3>
-            <p className="mt-2 max-w-[700px] font-zapf text-[16px] leading-[1.45] text-[#9d9aa7] md:text-[17px]">{description}</p>
+            <h3 className="type-h3">{title}</h3>
+            <p className="type-body mt-2 max-w-[700px]">{description}</p>
           </div>
         ))}
       </div>
     </div>
 
-    <div className="relative hidden h-[360px] w-full overflow-hidden sm:h-[450px] md:block md:h-[574px]">
-      <img src={photos.dermat} alt="Dermatology treatment" loading="lazy" className="h-full w-full object-cover object-center" />
+    <div className="relative hidden h-[360px] w-full overflow-hidden rounded-lg sm:h-[450px] md:block md:h-[574px]">
+      <img src={photos.dermat} alt="Close-up of melasma pigmentation on the cheek" loading="lazy" className="h-full w-full object-cover object-center" />
     </div>
   </div>
 </section>
 
 <section id="regen" className="scroll-mt-[96px] w-full bg-[#03091b] px-6 py-14 text-[#e5e1e9] sm:px-10 md:min-h-[850px] md:px-[7.5%] md:py-24 md:scroll-mt-[108px]">
-  <div className="mx-auto grid max-w-[1600px] items-center gap-12 md:grid-cols-[1.05fr_1fr] md:gap-[5vw]">
+  <div className="mx-auto grid max-w-[1600px] items-center gap-12 md:grid-cols-[1fr_1.05fr] md:gap-[5vw]">
     <div className="w-full md:hidden">
-      <h2 className="font-zapf text-[32px] uppercase leading-tight text-[#eaa274]">Regen</h2>
-      <div className="relative mt-7 w-full overflow-hidden"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-[420px] w-full object-cover object-center" /></div>
+      <h2 className="type-h2">Regenerative Treatments</h2>
+      <div className="relative mt-7 w-full overflow-hidden rounded-lg"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-[420px] w-full object-cover object-center" /></div>
       <div className="mt-8">
         {regenTreatments.map(({ number, title, description }) => {
           const isOpen = openRegenAccordion === number;
-          return <article key={number} className="border-b border-white/15 bg-white/[0.09]"><button type="button" onClick={() => setOpenRegenAccordion(isOpen ? null : number)} className="flex w-full items-center justify-between px-5 py-5 text-left"><div className="flex items-center gap-4"><span className="font-sans text-sm font-semibold text-[#eaa274]">{number}</span><h3 className="font-sans text-[17px] font-semibold leading-[1.1] tracking-[0.02em] text-[#eaa274]">{title}</h3></div><span className={`ml-3 shrink-0 text-2xl font-light text-[#eaa274] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span></button><div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}><div className="overflow-hidden"><p className="px-5 pb-5 font-zapf text-[15px] font-normal leading-[1.45] text-[#c5c2cd]">{description}</p></div></div></article>;
+          return <article key={number} className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0"><button type="button" onClick={() => setOpenRegenAccordion(isOpen ? null : number)} className="flex w-full items-center justify-between px-5 py-5 text-left"><div className="flex items-center gap-4"><span className="font-sans text-sm font-semibold text-[#eaa274]">{number}</span><h3 className="type-h3">{title}</h3></div><span className={`ml-3 shrink-0 text-2xl font-light text-[#eaa274] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span></button><div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}><div className="overflow-hidden"><p className="type-body px-5 pb-5">{description}</p></div></div></article>;
         })}
       </div>
     </div>
     <div className="hidden w-full md:block">
-      <h2 className="font-zapf text-[24px] uppercase leading-tight text-[#eaa274] md:text-[50px]">Regen</h2>
+      <h2 className="type-h2">Regenerative Treatments</h2>
       <div className="mt-12 space-y-7">
-        {regenTreatments.map(({ title, description }) => <div key={title}><h3 className="font-sans text-[20px] font-semibold leading-tight tracking-wide text-white md:text-[22px]">{title}</h3><p className="mt-2 max-w-[700px] font-zapf text-[16px] leading-[1.45] text-[#9d9aa7] md:text-[17px]">{description}</p></div>)}
+        {regenTreatments.map(({ title, description }) => <div key={title}><h3 className="type-h3">{title}</h3><p className="type-body mt-2 max-w-[700px]">{description}</p></div>)}
       </div>
     </div>
-    <div className="relative hidden h-[360px] w-full overflow-hidden sm:h-[450px] md:block md:h-[574px]"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-full w-full object-cover object-center" /></div>
+    <div className="relative hidden h-[360px] w-full overflow-hidden rounded-lg sm:h-[450px] md:order-first md:block md:h-[574px]"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-full w-full object-cover object-center" /></div>
   </div>
 </section>
  
 
 <footer className="w-full overflow-hidden bg-[#03091b] text-white">
   {/* Top Footer Content */}
-  <div className="grid w-full grid-cols-1 gap-12 px-8 py-[16px] sm:px-10 md:grid-cols-[0.9fr_1.6fr] md:px-[7.5%] md:py-20">
+  <div className="grid w-full grid-cols-1 gap-12 px-8 py-[16px] sm:px-10 md:grid-cols-2 md:px-[7.5%] md:py-20 lg:grid-cols-[0.8fr_1.3fr_1fr] lg:gap-14">
 
     {/* ================= SOCIAL LINKS ================= */}
     <div>
@@ -1660,6 +1625,10 @@ export default function HomePage() {
           {
             name: "Facebook",
             href: "https://www.facebook.com/mavenestheticsindia",
+          },
+          {
+            name: "YouTube",
+            href: "https://youtube.com/@drgeoffreyvaz?si=RyJmPGm7X9Vxa-Uc",
           },
         ].map((social) => (
           <a
@@ -1703,8 +1672,39 @@ export default function HomePage() {
       </div>
     </div>
 
+    {/* ================= CLINICS ================= */}
+    <div id="clinics" className="scroll-mt-[108px]">
+      <h3 className="font-zapf text-[32px] font-normal leading-none text-white md:text-[40px]">
+        OUR CLINICS
+      </h3>
+
+      <div className="mt-10 space-y-4">
+        {clinics.map((clinic) => (
+          <a
+            key={clinic.area}
+            href={clinic.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-soft group block rounded-lg p-5 transition hover:bg-white/10"
+          >
+            <span className="flex items-center justify-between gap-4">
+              <span className="font-sans text-[15px] font-bold uppercase tracking-widest text-[#eaa274]">
+                {clinic.area}
+              </span>
+              <span className="type-label transition">
+                Directions <span aria-hidden="true">↗</span>
+              </span>
+            </span>
+            <span className="type-body mt-3 block">
+              {clinic.address}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
     {/* ================= NAVIGATION ================= */}
-    <nav className="w-full">
+    <nav className="w-full md:col-span-2 lg:col-span-1">
       {[
         {
           label: "HOME",
@@ -1719,7 +1719,7 @@ export default function HomePage() {
         {
           label: "CONTACT",
           number: "03",
-          href: "#contact",
+          href: "#clinics",
         },
       ].map((item) => (
         <a

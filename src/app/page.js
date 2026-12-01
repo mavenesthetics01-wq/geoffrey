@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ArrowLeft, Menu, X,
+  ArrowRight, ArrowLeft, ChevronLeft, ChevronRight, Menu, X,
 } from "lucide-react";
 
 
@@ -67,6 +67,13 @@ const mediaLogos = [
   { src: "/brands/bazaar.png", alt: "Bazaar" },
   { src: "/brands/freepress.png", alt: "Free Press Journal" },
   { src: "/brands/pod.png", alt: "The Pod" },
+];
+
+// Podcast snippets with Dr Pal: YouTube Shorts, embedded on tap.
+// To add a clip, add its YouTube ID (the part after /shorts/) with a title and takeaway.
+const podcastSnippets = [
+  { youtubeId: "CcgNu2g_JwE", title: "\u201cOzempic Face\u201d is real", takeaway: "You\u2019re losing weight, so why does your face look tired?" },
+  { youtubeId: "QJx4rLkKLMA", title: "Is Anti-Ageing Real?", takeaway: "Can skin ageing actually be slowed down, or are we just selling each other expensive creams?" },
 ];
 
 const clinics = [
@@ -264,6 +271,8 @@ export default function HomePage() {
   const [openDermatAccordion, setOpenDermatAccordion] = useState(null);
   const [openRegenAccordion, setOpenRegenAccordion] = useState(null);
   const [navHidden, setNavHidden] = useState(false);
+  const [playingSnippet, setPlayingSnippet] = useState(null);
+  const podcastTrackRef = useRef(null);
   const [navScrolled, setNavScrolled] = useState(false);
 
   // Hide the header while scrolling down, bring it back on any scroll up.
@@ -340,7 +349,7 @@ export default function HomePage() {
     return (
       <div
         ref={sectionRef}
-        className="group relative mx-auto aspect-[2/1] w-full max-w-[1360px] overflow-hidden rounded-lg bg-black"
+        className="group relative mx-auto aspect-[2/1] w-full max-w-[1360px] overflow-hidden rounded-2xl bg-black"
       >
         <video
           ref={videoRef}
@@ -379,7 +388,7 @@ export default function HomePage() {
         }`}
       >
         <div
-          className={`relative flex h-[68px] items-center justify-between rounded-lg border px-5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-500 md:h-[80px] md:px-8 ${
+          className={`relative flex h-[68px] items-center justify-between rounded-2xl border px-5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-500 md:h-[80px] md:px-8 ${
             navScrolled || menuOpen
               ? "border-white/15 bg-[#280C24]/65 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)]"
               : "border-white/10 bg-[#280C24]/35"
@@ -397,14 +406,14 @@ export default function HomePage() {
             id="site-nav"
             className={`${
               menuOpen ? "flex" : "hidden"
-            } absolute left-0 right-0 top-[calc(100%+8px)] flex-col gap-1 rounded-lg border border-white/15 bg-[#280C24]/92 p-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 min-[1400px]:static min-[1400px]:ml-auto min-[1400px]:[backdrop-filter:none] min-[1400px]:[-webkit-backdrop-filter:none] min-[1400px]:flex min-[1400px]:flex-row min-[1400px]:items-center min-[1400px]:gap-0 min-[1400px]:border-0 min-[1400px]:bg-transparent min-[1400px]:p-0 min-[1400px]:shadow-none`}
+            } absolute left-0 right-0 top-[calc(100%+8px)] flex-col gap-1 rounded-2xl border border-white/15 bg-[#280C24]/92 p-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 min-[1400px]:static min-[1400px]:ml-auto min-[1400px]:[backdrop-filter:none] min-[1400px]:[-webkit-backdrop-filter:none] min-[1400px]:flex min-[1400px]:flex-row min-[1400px]:items-center min-[1400px]:gap-0 min-[1400px]:border-0 min-[1400px]:bg-transparent min-[1400px]:p-0 min-[1400px]:shadow-none`}
           >
             {navItems.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
                 onClick={() => setMenuOpen(false)}
-                className="whitespace-nowrap rounded-md px-4 py-3 font-sans text-xs uppercase tracking-widest text-white/85 transition hover:bg-white/10 hover:text-[#eaa274] min-[1400px]:rounded-md min-[1400px]:px-2.5 min-[1400px]:py-2 min-[1400px]:text-[11px] min-[1400px]:tracking-wider 2xl:px-3"
+                className="whitespace-nowrap rounded-xl px-4 py-3 font-sans text-xs uppercase tracking-widest text-white/85 transition hover:bg-white/10 hover:text-[#eaa274] min-[1400px]:rounded-xl min-[1400px]:px-2.5 min-[1400px]:py-2 min-[1400px]:text-[11px] min-[1400px]:tracking-wider 2xl:px-3"
               >
                 {label}
               </a>
@@ -418,7 +427,7 @@ export default function HomePage() {
                 setMenuOpen(false);
                 setConsultOpen(true);
               }}
-              className="glass-accent inline-flex h-10 items-center whitespace-nowrap rounded-md px-4 font-sans text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#B74DAA]/45 sm:px-5 sm:text-xs sm:tracking-widest"
+              className="glass-accent inline-flex h-10 items-center whitespace-nowrap rounded-xl px-4 font-sans text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#B74DAA]/45 sm:px-5 sm:text-xs sm:tracking-widest"
             >
               <span className="sm:hidden">Book Now</span>
               <span className="hidden sm:inline">Book Consultation</span>
@@ -514,7 +523,7 @@ export default function HomePage() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="consultation-title"
-      className="relative max-h-[90svh] w-full max-w-[760px] overflow-y-auto rounded-lg border border-white/15 bg-[#280C24]/75 backdrop-blur-2xl px-5 py-8 text-white shadow-2xl shadow-black/40 sm:px-10 sm:py-10"
+      className="relative max-h-[90svh] w-full max-w-[760px] overflow-y-auto rounded-2xl border border-white/15 bg-[#280C24]/75 backdrop-blur-2xl px-5 py-8 text-white shadow-2xl shadow-black/40 sm:px-10 sm:py-10"
     >
       <button
         type="button"
@@ -574,26 +583,26 @@ export default function HomePage() {
         className="mt-8 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2"
       >
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Full name <span className="text-[#D88ACD]">*</span>
-          <input required name="name" autoComplete="name" maxLength={100} placeholder="Your name" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <input required name="name" autoComplete="name" maxLength={100} placeholder="Your name" className="mt-2 h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Email
-          <input type="email" name="email" autoComplete="email" maxLength={254} placeholder="you@example.com" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <input type="email" name="email" autoComplete="email" maxLength={254} placeholder="you@example.com" className="mt-2 h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Phone <span className="text-[#D88ACD]">*</span>
-          <input required type="tel" name="phone" autoComplete="tel" maxLength={20} placeholder="Your phone number" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <input required type="tel" name="phone" autoComplete="tel" maxLength={20} placeholder="Your phone number" className="mt-2 h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75">Service of interest <span className="text-[#D88ACD]">*</span>
-          <select required name="service" defaultValue="" className="mt-2 h-12 w-full rounded-lg border border-white/20 bg-[#40163B] px-4 text-base normal-case tracking-normal text-white outline-none focus:border-[#D88ACD]">
+          <select required name="service" defaultValue="" className="mt-2 h-12 w-full rounded-2xl border border-white/20 bg-[#40163B] px-4 text-base normal-case tracking-normal text-white outline-none focus:border-[#D88ACD]">
             <option value="" disabled>Select a treatment</option>
             {consultationTreatments.map((treatment) => <option key={treatment} value={treatment}>{treatment}</option>)}
           </select>
         </label>
         <label className="font-sans text-xs uppercase tracking-wider text-white/75 sm:col-span-2">Your concern
-          <textarea name="message" rows="3" maxLength={2000} placeholder="Tell us a little about what you would like to address..." className="mt-2 w-full resize-y rounded-lg border border-white/20 bg-white/[0.08] px-4 py-3 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
+          <textarea name="message" rows="3" maxLength={2000} placeholder="Tell us a little about what you would like to address..." className="mt-2 w-full resize-y rounded-2xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#D88ACD]" />
         </label>
         <div className="sm:col-span-2 sm:text-center">
           {consultStatus && <p role="status" aria-live="polite" className="mb-4 font-sans text-sm text-[#E9C1E4]">{consultStatus}</p>}
-          <button type="submit" disabled={consultSubmitting} className="inline-flex h-12 w-full items-center justify-center rounded-md glass-accent px-8 font-sans text-sm font-bold text-white transition hover:bg-[#B74DAA]/45 disabled:cursor-wait disabled:opacity-60 sm:w-auto">{consultSubmitting ? "Sending..." : "Book Consultation"} <span className="ml-3" aria-hidden="true">→</span></button>
+          <button type="submit" disabled={consultSubmitting} className="inline-flex h-12 w-full items-center justify-center rounded-xl glass-accent px-8 font-sans text-sm font-bold text-white transition hover:bg-[#B74DAA]/45 disabled:cursor-wait disabled:opacity-60 sm:w-auto">{consultSubmitting ? "Sending..." : "Book Consultation"} <span className="ml-3" aria-hidden="true">→</span></button>
         </div>
       </form>
     </section>
@@ -639,9 +648,9 @@ export default function HomePage() {
       h-[350px]
       w-full
       overflow-hidden
-      rounded-lg
+      rounded-2xl
       lg:rounded-none
-      lg:rounded-r-lg
+      lg:rounded-r-2xl
 
       lg:h-auto
       lg:min-h-[708px]
@@ -689,7 +698,7 @@ export default function HomePage() {
 
       {/* Quote */}
       <blockquote
-        className="type-lead mt-5 border-l-2 border-[#eaa274] rounded-r-md bg-white/[0.06] px-7 py-4 md:py-4 md:mt-8"
+        className="type-lead mt-5 border-l-2 border-[#eaa274] rounded-r-xl bg-white/[0.06] px-7 py-4 md:py-4 md:mt-8"
       >
 
         “Precision is my discipline, and subtlety is my signature.
@@ -778,6 +787,112 @@ export default function HomePage() {
   <TrainingVideo />
 </section>
 
+{/* Podcast Section */}
+
+<section
+  id="podcast"
+  className="w-full bg-[#03091b] px-6 pb-6 pt-10 md:px-[7.5%] md:pb-10 md:pt-20"
+>
+  <div className="mx-auto w-full max-w-[1360px] xl:grid xl:grid-cols-[1.1fr_1fr] xl:gap-x-16">
+    <div className="mx-auto max-w-[1000px] text-center xl:col-span-2 xl:row-start-1 xl:mx-0 xl:max-w-[1040px] xl:text-left">
+      <h2 className="type-h2 lg:whitespace-nowrap">In Conversation with Dr Pal</h2>
+      <p className="type-lead mt-5">
+        Dr Pal Manickam is an American board-certified gastroenterologist and host of <em>Gut Feeling with Dr. Pal</em>, followed by over 6 million people for science-led conversations on gut health and holistic wellness.
+      </p>
+    </div>
+
+    <figure className="relative mt-8 xl:col-start-2 xl:row-start-2 xl:mt-10">
+      <img
+        src="/images/podcast-dr-pal.jpg"
+        alt="Dr Pal Manickam and Dr Geoffrey Vaz at the Gut Feeling with Dr. Pal podcast set"
+        loading="lazy"
+        className="mx-auto aspect-square w-full max-w-[560px] rounded-2xl object-cover object-[50%_25%] xl:absolute xl:inset-0 xl:aspect-auto xl:h-full xl:max-w-none"
+      />
+    </figure>
+
+    <div className="xl:col-start-1 xl:row-start-2">
+    <div className="mt-8 flex items-center justify-between md:hidden">
+      <p className="type-label">Snippets · swipe</p>
+    </div>
+
+    <div
+      ref={podcastTrackRef}
+      className="-mx-6 mt-3 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 md:scroll-px-0 [scrollbar-width:none] md:mx-0 md:mt-10 md:justify-center md:gap-5 md:px-0 xl:justify-start [&::-webkit-scrollbar]:hidden"
+    >
+      {podcastSnippets.map((snippet, index) => (
+        <article
+          key={index}
+          className="relative aspect-[9/16] w-[68vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#1a1030] md:w-[calc((100%-20px)/2)] md:max-w-[320px] xl:max-w-none"
+        >
+          {playingSnippet === index ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${snippet.youtubeId}?autoplay=1&playsinline=1&rel=0`}
+              title={snippet.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
+            />
+          ) : (
+            <>
+              <img src={`https://i.ytimg.com/vi/${snippet.youtubeId}/oardefault.jpg`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[#03091b]/80" />
+              <button
+                type="button"
+                onClick={() => setPlayingSnippet(index)}
+                aria-label={`Play: ${snippet.title}`}
+                className="glass-accent absolute left-1/2 top-[40%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition hover:scale-105 md:h-16 md:w-16"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff" /></svg>
+              </button>
+              <div className="glass absolute inset-x-2.5 bottom-2.5 rounded-xl bg-[#292039]/45 p-3.5 md:inset-x-3 md:bottom-3 md:p-5 md:min-h-[178px]">
+                <h3 className="type-h3">{snippet.title}</h3>
+                <p className="type-body mt-1.5">{snippet.takeaway}</p>
+              </div>
+            </>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div className="mt-8 flex justify-center md:mt-10 xl:justify-start">
+      <a
+        href="https://youtu.be/K2aRobcv0iw"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="glass-soft type-label inline-flex min-h-12 items-center gap-3 rounded-xl px-6 text-white! transition hover:bg-white/15 md:px-7"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eaa274" strokeWidth="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9v6l5-3z" fill="#eaa274" stroke="none" /></svg>
+        <span className="sm:hidden">Watch the full episode</span>
+        <span className="hidden sm:inline">Watch the full 65-minute episode</span>
+      </a>
+    </div>
+
+
+    {podcastSnippets.length > 2 && (
+      <div className="mt-6 hidden justify-end gap-2.5 md:flex">
+        <button
+          type="button"
+          aria-label="Previous snippets"
+          onClick={() => podcastTrackRef.current?.scrollBy({ left: -podcastTrackRef.current.clientWidth, behavior: "smooth" })}
+          className="glass-soft flex h-12 w-12 items-center justify-center rounded-full text-white transition hover:bg-white/15"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next snippets"
+          onClick={() => podcastTrackRef.current?.scrollBy({ left: podcastTrackRef.current.clientWidth, behavior: "smooth" })}
+          className="glass-accent flex h-12 w-12 items-center justify-center rounded-full text-white transition hover:scale-105"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+    )}
+    </div>
+  </div>
+</section>
+
 <section className="w-full bg-[#03091b] px-6 pt-10 md:px-[7.5%] md:pt-20">
   <div className="mx-auto w-full max-w-[1360px] text-center">
     <h2 className="type-h2 lg:whitespace-nowrap lg:text-[clamp(28px,2.9vw,46px)]!">
@@ -828,7 +943,7 @@ export default function HomePage() {
       ([title, description, image]) => (
         <article
           key={title}
-          className="group relative h-[350px] w-[90vw] shrink-0 snap-start overflow-hidden rounded-lg bg-[#11172b] sm:w-[65vw] md:h-[400px] md:w-[390px]"
+          className="group relative h-[350px] w-[90vw] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#11172b] sm:w-[65vw] md:h-[400px] md:w-[390px]"
         >
           <img
             src={image}
@@ -837,7 +952,7 @@ export default function HomePage() {
             className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
           />
 
-          <div className="glass absolute inset-x-3 bottom-3 z-10 flex flex-col rounded-md bg-[#292039]/45 p-4 md:h-[185px] md:p-5">
+          <div className="glass absolute inset-x-3 bottom-3 z-10 flex flex-col rounded-xl bg-[#292039]/45 p-4 md:h-[185px] md:p-5">
             <h3 className="type-h3 mb-2 md:mb-3">
               {title}
             </h3>
@@ -895,7 +1010,7 @@ export default function HomePage() {
           return (
             <article
               key={number}
-              className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0"
+              className="glass-soft mb-2 overflow-hidden rounded-xl last:mb-0"
             >
               <button
                 type="button"
@@ -946,7 +1061,7 @@ export default function HomePage() {
         {biostimulators.map(([number, title, description]) => (
           <article
             key={number}
-            className="glass flex min-h-[190px] flex-col rounded-lg p-5 md:min-h-[210px]"
+            className="glass flex min-h-[190px] flex-col rounded-2xl p-5 md:min-h-[210px]"
           >
             <h3 className="type-h3 mb-2">
               {title}
@@ -977,7 +1092,7 @@ export default function HomePage() {
       </p>
 
       {/* Face Image */}
-      <div className="relative mt-7 w-full overflow-hidden rounded-lg border border-white/20">
+      <div className="relative mt-7 w-full overflow-hidden rounded-2xl border border-white/20">
         <img
           src={photos.face2}
           alt="Face aesthetic treatment"
@@ -994,7 +1109,7 @@ export default function HomePage() {
           const isOpen = openFaceAccordion === number;
 
           return (
-            <article key={number} className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0">
+            <article key={number} className="glass-soft mb-2 overflow-hidden rounded-xl last:mb-0">
               <button
                 type="button"
                 onClick={() => setOpenFaceAccordion(isOpen ? null : number)}
@@ -1054,7 +1169,7 @@ export default function HomePage() {
     </div>
 
     {/* ================= DESKTOP IMAGE ================= */}
-    <div className="relative hidden w-full overflow-hidden rounded-lg border border-white/20 aspect-square lg:aspect-[1.02/1] md:block">
+    <div className="relative hidden w-full overflow-hidden rounded-2xl border border-white/20 aspect-square lg:aspect-[1.02/1] md:block">
       <img
         src={photos.face2}
         alt="Face aesthetic treatment"
@@ -1148,7 +1263,7 @@ export default function HomePage() {
         return (
           <article
             key={number}
-            className="glass mb-2 overflow-hidden rounded-md last:mb-0"
+            className="glass mb-2 overflow-hidden rounded-xl last:mb-0"
           >
             {/* Accordion Header */}
             <button
@@ -1225,7 +1340,7 @@ export default function HomePage() {
       "
     >
       {laserTreatments.map(({ title, description }) => (
-        <div key={title} className="glass rounded-lg p-6">
+        <div key={title} className="glass rounded-2xl p-6">
           <h3 className="type-h3">
             {title}
           </h3>
@@ -1294,7 +1409,7 @@ export default function HomePage() {
       </h2>
 
       {/* Wellness Image - Between Heading and Accordion */}
-      <div className="relative mt-7 w-full overflow-hidden rounded-lg">
+      <div className="relative mt-7 w-full overflow-hidden rounded-2xl">
         <img
           src={photos.wellness}
           alt="Wellness treatment"
@@ -1313,7 +1428,7 @@ export default function HomePage() {
             return (
               <article
                 key={number}
-                className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0"
+                className="glass-soft mb-2 overflow-hidden rounded-xl last:mb-0"
               >
                 {/* Accordion Header */}
                 <button
@@ -1424,7 +1539,7 @@ export default function HomePage() {
         hidden
         w-full
         overflow-hidden
-        rounded-lg
+        rounded-2xl
         md:block
         md:h-[588px]
       "
@@ -1472,7 +1587,7 @@ export default function HomePage() {
         const isOpen = openAccordion === number;
 
         return (
-          <article key={number} className="glass mb-2 overflow-hidden rounded-md last:mb-0">
+          <article key={number} className="glass mb-2 overflow-hidden rounded-xl last:mb-0">
 
             <button
               type="button"
@@ -1511,7 +1626,7 @@ export default function HomePage() {
     <div className="mx-auto mt-[50px] hidden w-full max-w-[1240px] grid-cols-1 gap-5 sm:grid-cols-2 md:mt-[50px] md:grid lg:grid-cols-3">
 
       {skinTreatments.map(({ title, description }) => (
-        <div key={title} className="glass rounded-lg p-6">
+        <div key={title} className="glass rounded-2xl p-6">
           <h3 className="type-h3">
             {title}
           </h3>
@@ -1531,7 +1646,7 @@ export default function HomePage() {
     <div className="w-full md:hidden">
       <h2 className="type-h2">Medical Dermatology</h2>
 
-      <div className="relative mt-7 w-full overflow-hidden rounded-lg">
+      <div className="relative mt-7 w-full overflow-hidden rounded-2xl">
         <img src={photos.dermat} alt="Close-up of melasma pigmentation on the cheek" loading="lazy" className="h-[420px] w-full object-cover object-center" />
       </div>
 
@@ -1540,7 +1655,7 @@ export default function HomePage() {
           const isOpen = openDermatAccordion === number;
 
           return (
-            <article key={number} className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0">
+            <article key={number} className="glass-soft mb-2 overflow-hidden rounded-xl last:mb-0">
               <button type="button" onClick={() => setOpenDermatAccordion(isOpen ? null : number)} className="flex w-full items-center justify-between px-5 py-5 text-left">
                 <div className="flex items-center gap-4">
                   <span className="font-sans text-sm font-semibold text-[#eaa274]">{number}</span>
@@ -1573,7 +1688,7 @@ export default function HomePage() {
       </div>
     </div>
 
-    <div className="relative hidden h-[360px] w-full overflow-hidden rounded-lg sm:h-[450px] md:block md:h-[574px]">
+    <div className="relative hidden h-[360px] w-full overflow-hidden rounded-2xl sm:h-[450px] md:block md:h-[574px]">
       <img src={photos.dermat} alt="Close-up of melasma pigmentation on the cheek" loading="lazy" className="h-full w-full object-cover object-center" />
     </div>
   </div>
@@ -1583,11 +1698,11 @@ export default function HomePage() {
   <div className="mx-auto grid max-w-[1600px] items-center gap-12 md:grid-cols-[1fr_1.05fr] md:gap-[5vw]">
     <div className="w-full md:hidden">
       <h2 className="type-h2">Regenerative Treatments</h2>
-      <div className="relative mt-7 w-full overflow-hidden rounded-lg"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-[420px] w-full object-cover object-center" /></div>
+      <div className="relative mt-7 w-full overflow-hidden rounded-2xl"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-[420px] w-full object-cover object-center" /></div>
       <div className="mt-8">
         {regenTreatments.map(({ number, title, description }) => {
           const isOpen = openRegenAccordion === number;
-          return <article key={number} className="glass-soft mb-2 overflow-hidden rounded-md last:mb-0"><button type="button" onClick={() => setOpenRegenAccordion(isOpen ? null : number)} className="flex w-full items-center justify-between px-5 py-5 text-left"><div className="flex items-center gap-4"><span className="font-sans text-sm font-semibold text-[#eaa274]">{number}</span><h3 className="type-h3">{title}</h3></div><span className={`ml-3 shrink-0 text-2xl font-light text-[#eaa274] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span></button><div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}><div className="overflow-hidden"><p className="type-body px-5 pb-5">{description}</p></div></div></article>;
+          return <article key={number} className="glass-soft mb-2 overflow-hidden rounded-xl last:mb-0"><button type="button" onClick={() => setOpenRegenAccordion(isOpen ? null : number)} className="flex w-full items-center justify-between px-5 py-5 text-left"><div className="flex items-center gap-4"><span className="font-sans text-sm font-semibold text-[#eaa274]">{number}</span><h3 className="type-h3">{title}</h3></div><span className={`ml-3 shrink-0 text-2xl font-light text-[#eaa274] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span></button><div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}><div className="overflow-hidden"><p className="type-body px-5 pb-5">{description}</p></div></div></article>;
         })}
       </div>
     </div>
@@ -1597,7 +1712,7 @@ export default function HomePage() {
         {regenTreatments.map(({ title, description }) => <div key={title}><h3 className="type-h3">{title}</h3><p className="type-body mt-2 max-w-[700px]">{description}</p></div>)}
       </div>
     </div>
-    <div className="relative hidden h-[360px] w-full overflow-hidden rounded-lg sm:h-[450px] md:order-first md:block md:h-[574px]"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-full w-full object-cover object-center" /></div>
+    <div className="relative hidden h-[360px] w-full overflow-hidden rounded-2xl sm:h-[450px] md:order-first md:block md:h-[574px]"><img src={photos.regen} alt="Regenerative treatment" loading="lazy" className="h-full w-full object-cover object-center" /></div>
   </div>
 </section>
  
@@ -1685,7 +1800,7 @@ export default function HomePage() {
             href={clinic.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-soft group block rounded-lg p-5 transition hover:bg-white/10"
+            className="glass-soft group block rounded-2xl p-5 transition hover:bg-white/10"
           >
             <span className="flex items-center justify-between gap-4">
               <span className="font-sans text-[15px] font-bold uppercase tracking-widest text-[#eaa274]">

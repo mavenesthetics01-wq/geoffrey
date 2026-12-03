@@ -482,7 +482,7 @@ export default function HomePage() {
           Patients come to Dr Geoffrey Vaz for honest advice. He would rather do one right treatment than five popular ones, and he looks past the symptom to its cause: hormonal, metabolic or lifestyle. That is why his results look natural, not done.
         </p>
         <p>
-          His work spans medical dermatology, including complex conditions like eczema and psoriasis, as well as facial aesthetics, advanced skin treatments and hair restoration. He trained under Dr George Oomen and Dr S. S. Trasi, and was mentored by injectable specialists Dr Arthur Swift, Dr Woffles Wu and Dr Mauricio de Maio.
+          His work spans medical dermatology, including complex conditions like eczema and psoriasis, as well as facial aesthetics, advanced skin treatments and hair restoration. He trained under Dr George Oomen and Dr S. S. Trasi, and was mentored by injectable specialists Dr Tom Van Eijk, Dr Arthur Swift, Dr Woffles Wu and Dr Mauricio de Maio.
         </p>
         <p>
           He is a trusted skin and hair doctor for Femina Miss India, Miss Diva and Mr. India contestants, and has supported winners at Miss World, Miss Supranational, Miss Cosmoworld and Mr. World.

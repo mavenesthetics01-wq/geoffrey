@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import LazyImage from "@/components/LazyImage";
 import { featuredArticles, moreCoverage } from "./articles";
 
 export const metadata = {
@@ -10,18 +12,19 @@ export const metadata = {
 
 const linkProps = { target: "_blank", rel: "noopener noreferrer" };
 
-function FeaturedCard({ article }) {
+function FeaturedCard({ article, eager }) {
   const label = `${article.publication}: ${article.title}`;
   const body = (
     <>
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.8)]">
-        <img
+        <LazyImage
           src={article.image}
           alt={label}
           width={900}
           height={1600}
-          loading="lazy"
-          className="block aspect-[9/16] h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          eager={eager}
+          wrapperClassName="aspect-[9/16]"
+          className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
       <div className="mt-3 flex items-start justify-between gap-3 px-1">
@@ -58,45 +61,24 @@ function FeaturedCard({ article }) {
 export default function MediaPage() {
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-[#03091b] text-[#f6f2f5]">
-      <header className="fixed inset-x-3 top-3 z-50 md:inset-x-[4%] md:top-4">
-        <div className="flex h-[68px] items-center justify-between rounded-2xl border border-white/15 bg-[#280C24]/65 px-5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 md:h-[80px] md:px-8">
-          <Link href="/" aria-label="Dr. Geoffrey Vaz home" className="flex shrink-0 items-center">
-            <img
-              src="/brands/dr_geoffrey_vaz.svg"
-              alt="Dr. Geoffrey Vaz"
-              className="h-auto w-auto max-w-[140px] object-contain brightness-0 invert sm:max-w-[170px] md:h-[64px] md:max-w-none"
-            />
-          </Link>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/"
-              className="hidden h-10 items-center gap-2 rounded-xl px-3 font-sans text-xs uppercase tracking-widest text-white/85 transition hover:bg-white/10 hover:text-[#eaa274] sm:inline-flex"
-            >
-              <ArrowLeft size={16} aria-hidden="true" /> Home
-            </Link>
-            <Link
-              href="/?book=1"
-              className="glass-accent inline-flex h-10 items-center whitespace-nowrap rounded-xl px-4 font-sans text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#B74DAA]/45 sm:px-5 sm:text-xs sm:tracking-widest"
-            >
-              <span className="sm:hidden">Book Now</span>
-              <span className="hidden sm:inline">Book Consultation</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader linkBase="/" />
 
       <section aria-labelledby="media-page-title" className="mx-auto max-w-4xl px-6 pb-10 pt-36 text-center md:pb-14 md:pt-44">
         <p className="type-label">In the media</p>
-        <h1 id="media-page-title" className="type-h2 mt-4">As Featured In</h1>
+        <h1 id="media-page-title" className="type-statement mt-4 text-balance text-[34px] leading-[1.15] sm:text-[44px] md:text-[56px] lg:text-[64px]">Dr Geoffrey Vaz brings the evidence.</h1>
         <p className="type-lead mx-auto mt-5 max-w-2xl">
-          Dr Geoffrey Vaz is quoted by India&rsquo;s leading publications on skin trends, treatment myths and what actually works.
+          An expert voice on regenerative aesthetics, the skin barrier, ingredient trends, hormones and skin, and aesthetic medicine.
+        </p>
+        <p className="mt-6 font-sans text-xs uppercase leading-relaxed tracking-[0.14em] text-[#E9C1E4] md:text-sm">
+          Evidence first. Specific to Indian skin. Fundamentals over fads.
         </p>
       </section>
 
       <section aria-label="Featured articles" className="mx-auto max-w-[1400px] px-4 md:px-[4%]">
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
-          {featuredArticles.map((article) => (
-            <FeaturedCard key={article.image} article={article} />
+          {featuredArticles.map((article, index) => (
+            // First row loads straight away; the rest load as you scroll.
+            <FeaturedCard key={article.image} article={article} eager={index < 4} />
           ))}
         </ul>
       </section>

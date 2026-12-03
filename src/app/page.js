@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight, ArrowLeft, ChevronLeft, ChevronRight, Menu, X,
 } from "lucide-react";
@@ -300,6 +301,17 @@ export default function HomePage() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Other pages link to "/?book=1" to open the consultation form on arrival.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("book") !== "1") return;
+    url.searchParams.delete("book");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    // No cleanup on purpose: the param is already removed, so a re-run
+    // (React Strict Mode runs effects twice in dev) must not cancel this.
+    setTimeout(() => setConsultOpen(true), 0);
   }, []);
 
   useEffect(() => {
@@ -635,6 +647,15 @@ export default function HomePage() {
         />
       </div>
     ))}
+  </div>
+  <div className="mt-8 flex justify-center px-6 md:mt-12">
+    <Link
+      href="/media"
+      className="group inline-flex h-12 items-center gap-3 rounded-xl glass-soft px-7 font-sans text-xs font-bold uppercase tracking-widest text-white transition hover:border-[#E9C1E4]/45 hover:bg-white/10 md:text-sm"
+    >
+      Read the Media Features
+      <ArrowRight size={18} aria-hidden="true" className="transition group-hover:translate-x-1" />
+    </Link>
   </div>
 </section>
 

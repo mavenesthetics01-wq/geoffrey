@@ -84,6 +84,21 @@ export default function SiteHeader({ linkBase = "" }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Any link to "#consult" (e.g. the footer's Book Consultation link, or
+  // "/#consult" from another page) opens the consultation form.
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== "#consult") return;
+      setMenuOpen(false);
+      setConsultOpen(true);
+      // Drop the hash so the same link works again after the form is closed.
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
   useEffect(() => {
     if (!consultOpen) return;
     const closeOnEscape = (event) => {

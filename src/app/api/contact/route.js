@@ -85,7 +85,7 @@ export async function POST(request) {
             html: `
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #e3b16f;border-radius:12px;overflow:hidden;">
                     <div style="background:linear-gradient(180deg,#5a0060,#1f0035);padding:30px 24px;text-align:center;">
-                        <h1 style="color:#e3b16f;margin:0;font-size:22px;letter-spacing:1px;">Maven Esthetics</h1>
+                        <h1 style="color:#e3b16f;margin:0;font-size:22px;letter-spacing:1px;">Geoffrey Vaz</h1>
                         <p style="color:#fff;margin:6px 0 0;font-size:13px;">New Consultation Request</p>
                     </div>
                     <div style="padding:28px 24px;background:#fff;">

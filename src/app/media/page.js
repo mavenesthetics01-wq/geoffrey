@@ -4,10 +4,19 @@ import SiteHeader from "@/components/SiteHeader";
 import LazyImage from "@/components/LazyImage";
 import { featuredArticles, moreCoverage } from "./articles";
 
+const mediaDescription =
+  "Articles and features quoting Dr. Geoffrey Vaz in Vogue, Harper's Bazaar, Grazia, Femina, The Nod, Deccan Chronicle and more.";
+
 export const metadata = {
-  title: "In the Media | Dr. Geoffrey Vaz",
-  description:
-    "Articles and features quoting Dr. Geoffrey Vaz in Vogue, Harper's Bazaar, Grazia, Femina, The Nod, Deccan Chronicle and more.",
+  title: "In the Media",
+  description: mediaDescription,
+  openGraph: {
+    title: "In the Media | Dr. Geoffrey Vaz",
+    description: mediaDescription,
+    siteName: "Dr. Geoffrey Vaz",
+    locale: "en_IN",
+    type: "website",
+  },
 };
 
 const linkProps = { target: "_blank", rel: "noopener noreferrer" };
